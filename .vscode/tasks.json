@@ -1,0 +1,23 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "applejuice-discord-bot-build",
+      "type": "shell",
+      "command": "docker build -t applejuicenetz/discord-bot:build -f Dockerfile . && docker run --rm --name applejuicenet-discord-bot-build --env-file .env -e NODE_ENV=production applejuicenetz/discord-bot:build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "applejuice-discord-bot-dev",
+      "type": "shell",
+      "command": "docker build -t applejuicenetz/discord-bot:dev -f Dockerfile . && docker run --rm --name applejuicenet-discord-bot --env-file .env -p 9845:80 -v \"${workspaceFolder}:/app\" -v \"${workspaceFolder}/storage:/app/storage\" --entrypoint npm applejuicenetz/discord-bot:dev run dev",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
